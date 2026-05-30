@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아웃백 스테이크하우스 소개</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,600;0,800;1,700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        outback: {
+                            red: '#A6192E',      /* 아웃백 시그니처 레드 */
+                            darkred: '#7A1221',  /* 어두운 레드 */
+                            gold: '#C49A45',     /* 포인트 골드 */
+                            dark: '#1C1514',     /* 깊은 차콜/브라운 */
+                            cream: '#F9F6F0',    /* 부드러운 배경 크림색 */
+                            gray: '#E6E2DA'      /* 연한 그레이 */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(28, 21, 20, 0.95)), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .story-bg {
+            background-image: linear-gradient(rgba(28, 21, 20, 0.9), rgba(28, 21, 20, 0.9)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-outback-cream text-outback-dark font-sans leading-relaxed">
+
+    <!-- 네비게이션 바 -->
+    <nav class="sticky top-0 z-50 bg-outback-dark/95 text-white shadow-lg backdrop-blur-md border-b border-outback-red/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- 로고 -->
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center space-x-2">
+                        <span class="font-serif text-2xl sm:text-3xl font-extrabold tracking-wider text-outback-red">OUTBACK</span>
+                        <span class="text-xs tracking-[0.3em] uppercase text-outback-gold hidden sm:inline-block font-medium">STEAKHOUSE</span>
+                    </a>
+                </div>
+                
+                <!-- 데스크톱 메뉴 -->
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#about" class="hover:text-outback-gold transition-colors duration-200 py-2">아웃백 스토리</a>
+                    <a href="#menu" class="hover:text-outback-gold transition-colors duration-200 py-2">시그니처 메뉴</a>
+                    <a href="#benefits" class="hover:text-outback-gold transition-colors duration-200 py-2">멤버십 & 혜택</a>
+                    <a href="#reservation" class="hover:text-outback-gold transition-colors duration-200 py-2">빠른 예약</a>
+                </div>
+
+                <!-- 데스크톱 우측 버튼 -->
+                <div class="hidden md:block">
+                    <a href="#reservation" class="bg-outback-red hover:bg-outback-darkred text-white px-5 py-2.5 rounded-full text-sm font-bold tracking-wider transition-all duration-300 transform hover:scale-105 shadow-md shadow-outback-red/30">
+                        예약하기
+                    </a>
+                </div>
+
+                <!-- 모바일 메뉴 버튼 -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-outback-gold focus:outline-none" aria-label="메뉴 열기">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-outback-dark border-t border-outback-red/20 px-4 pt-2 pb-6 space-y-3 shadow-inner">
+            <a href="#about" class="block text-gray-300 hover:text-outback-gold transition-colors text-base py-2 font-medium" onclick="toggleMenu()">아웃백 스토리</a>
+            <a href="#menu" class="block text-gray-300 hover:text-outback-gold transition-colors text-base py-2 font-medium" onclick="toggleMenu()">시그니처 메뉴</a>
+            <a href="#benefits" class="block text-gray-300 hover:text-outback-gold transition-colors text-base py-2 font-medium" onclick="toggleMenu()">멤버십 & 혜택</a>
+            <a href="#reservation" class="block text-gray-300 hover:text-outback-gold transition-colors text-base py-2 font-medium" onclick="toggleMenu()">빠른 예약</a>
+            <a href="#reservation" class="block text-center bg-outback-red hover:bg-outback-darkred text-white py-3 rounded-lg font-bold transition-colors" onclick="toggleMenu()">예약하기</a>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 -->
+    <header class="hero-bg min-h-[calc(100vh-80px)] flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/40 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10 w-full">
+            <div class="max-w-3xl text-white">
+                <span class="text-outback-gold font-serif text-lg sm:text-xl font-bold tracking-widest block mb-4 uppercase">
+                    No Rules, Just Right.
+                </span>
+                <h1 class="text-4xl sm:text-6xl font-black leading-tight tracking-tight mb-6">
+                    호주 대자연의 풍요로움을 담은 <br class="hidden sm:inline">
+                    <span class="text-outback-red">정통 스테이크하우스</span>
+                </h1>
+                <p class="text-gray-300 text-base sm:text-lg mb-10 leading-relaxed max-w-xl">
+                    엄선된 최상급 원육, 독창적인 시즈닝과 셰프의 장인 정신이 만나 완성되는 완벽한 다이닝 경험. 아웃백만의 따뜻한 환대로 여러분을 초대합니다.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#menu" class="bg-outback-red hover:bg-outback-darkred text-white text-center px-8 py-4 rounded-lg font-bold text-base transition-all duration-300 transform hover:translate-y-[-2px] shadow-lg shadow-outback-red/40">
+                        메뉴 보러가기
+                    </a>
+                    <a href="#about" class="border border-white/40 hover:border-white bg-white/5 hover:bg-white/10 text-white text-center px-8 py-4 rounded-lg font-bold text-base transition-all duration-300">
+                        브랜드 스토리
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- 하단 스크롤 인디케이터 -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/60 animate-bounce text-center hidden sm:block">
+            <span class="text-xs uppercase tracking-widest block mb-1">Scroll Down</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <!-- 아웃백 스토리 (About) -->
+    <section id="about" class="py-24 bg-outback-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- 이미지 영역 -->
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-outback-gold/20 rounded-lg -z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1546964124-0cce460f38ef?auto=format&fit=crop&w=800&q=80" alt="[아웃백 스테이크하우스 매장 분위기]" class="rounded-2xl shadow-2xl object-cover w-full h-[450px]">
+                    <div class="absolute -bottom-6 -right-6 bg-outback-dark text-white p-6 rounded-2xl shadow-xl hidden sm:block max-w-[280px]">
+                        <p class="font-serif text-outback-gold text-3xl font-extrabold mb-1">1988</p>
+                        <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Since First Launch</p>
+                        <p class="text-sm text-gray-300 font-light">호주 아웃백의 거칠고 자연 그대로인 정취를 담아 탄생했습니다.</p>
+                    </div>
+                </div>
+
+                <!-- 텍스트 영역 -->
+                <div class="space-y-6">
+                    <div class="inline-flex items-center space-x-2 text-outback-red font-bold text-sm tracking-wider uppercase">
+                        <span class="w-8 h-[2px] bg-outback-red"></span>
+                        <span>Our History</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-outback-dark tracking-tight">
+                        No Rules, Just Right! <br>
+                        언제나 고객을 먼저 생각합니다.
+                    </h2>
+                    <p class="text-gray-600">
+                        아웃백 스테이크하우스는 호주 아웃백 야생의 분위기를 고스란히 담아낸 편안하고 활기찬 패밀리 레스토랑 브랜드입니다. 1988년 미국 템파베이에서 시작하여, 전 세계인들에게 사랑받는 스테이크의 대명사가 되었습니다.
+                    </p>
+                    <p class="text-gray-600">
+                        최상의 식재료 사용만을 고집하며, 아웃백만의 특제 시즈닝과 과학적인 그릴링 기법으로 육즙이 살아있는 압도적인 스테이크를 선사합니다. 부시맨 브레드부터 디저트까지, 소중한 사람들과 나누는 행복한 시간을 최고의 가치로 여깁니다.
+                    </p>
+
+                    <!-- 수치 포인트 -->
+                    <div class="grid grid-cols-3 gap-6 pt-6 border-t border-outback-gray">
+                        <div>
+                            <p class="text-3xl font-black text-outback-red">100%</p>
+                            <p class="text-xs text-gray-500 mt-1">냉장 스테이크 원육</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-black text-outback-red">24h+</p>
+                            <p class="text-xs text-gray-500 mt-1">철저한 숙성 과정</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-black text-outback-red">100만+</p>
+                            <p class="text-xs text-gray-500 mt-1">매년 방문하는 고객</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 시그니처 메뉴 섹션 (Menu) -->
+    <section id="menu" class="py-24 bg-outback-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-outback-gold font-bold text-sm tracking-widest uppercase block mb-3">Authentic Taste</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">아웃백 대표 메뉴</h2>
+                <div class="w-16 h-1 bg-outback-red mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-400 mt-4 text-sm sm:text-base">
+                    아웃백을 완성하는 절대적인 맛의 기준. 엄선된 셰프 추천 시그니처 메뉴들을 만나보세요.
+                </p>
+            </div>
+
+            <!-- 메뉴 카테고리 탭 -->
+            <div class="flex justify-center space-x-2 sm:space-x-4 mb-12">
+                <button onclick="filterMenu('all')" class="menu-tab-btn active bg-outback-red text-white px-5 py-2.5 rounded-full text-sm font-bold transition-all">전체보기</button>
+                <button onclick="filterMenu('steak')" class="menu-tab-btn bg-white/10 hover:bg-white/20 text-gray-300 px-5 py-2.5 rounded-full text-sm font-bold transition-all">스테이크</button>
+                <button onclick="filterMenu('pasta')" class="menu-tab-btn bg-white/10 hover:bg-white/20 text-gray-300 px-5 py-2.5 rounded-full text-sm font-bold transition-all">파스타 & 사이드</button>
+            </div>
+
+            <!-- 메뉴 그리드 -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- 토마호크 스테이크 -->
+                <div class="menu-card bg-outback-dark/40 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-outback-red/20" data-category="steak">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="[토마호크 에디션]" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <span class="absolute top-4 left-4 bg-outback-red text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Premium</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">토마호크 마스터피스</h3>
+                        <p class="text-outback-gold font-bold text-lg mb-3">100g당 26,000원~</p>
+                        <p class="text-gray-400 text-sm leading-relaxed">오직 아웃백에서만 경험할 수 있는 압도적 두께의 토마호크 스테이크. 새우살, 갈비살, 꽃등심의 세 가지 귀한 맛을 한번에 즐기실 수 있습니다.</p>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-500">
+                            <span><i class="fa-solid fa-fire text-outback-red mr-1"></i> 시그니처 굽기추천: 미디움-웰던</span>
+                            <span>중량별 상이</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 포터하우스 스테이크 -->
+                <div class="menu-card bg-outback-dark/40 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-outback-red/20" data-category="steak">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=600&q=80" alt="[포터하우스 스테이크]" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <span class="absolute top-4 left-4 bg-outback-red text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">LTD Edition</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">포터하우스 스테이크</h3>
+                        <p class="text-outback-gold font-bold text-lg mb-3">100g당 30,000원~</p>
+                        <p class="text-gray-400 text-sm leading-relaxed">최상급 육질의 안심과 등심을 모두 맛볼 수 있는 프리미엄 T-Bone 스테이크. 풍성한 육즙과 부드러운 안심의 풍미가 예술입니다.</p>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-500">
+                            <span><i class="fa-solid fa-fire text-outback-red mr-1"></i> 시그니처 굽기추천: 미디움</span>
+                            <span>중량별 상이</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 투움바 파스타 -->
+                <div class="menu-card bg-outback-dark/40 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-outback-red/20" data-category="pasta">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1621996346565-e3bb6463591e?auto=format&fit=crop&w=600&q=80" alt="[투움바 파스타]" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <span class="absolute top-4 left-4 bg-outback-gold text-outback-dark text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Best Seller</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">투움바 파스타</h3>
+                        <p class="text-outback-gold font-bold text-lg mb-3">26,900원</p>
+                        <p class="text-gray-400 text-sm leading-relaxed">그라나 파다노 치즈와 아웃백 전용 크림 소스에 최고급 양송이와 탱글한 새우를 듬뿍 넣어 볶아낸 최고 인기의 크림 파스타입니다.</p>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-500">
+                            <span><i class="fa-solid fa-pepper-hot text-outback-red mr-1"></i> 약간 매콤함</span>
+                            <span>소스 추가 요청 가능</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 오지 치즈 후라이즈 -->
+                <div class="menu-card bg-outback-dark/40 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-outback-red/20" data-category="pasta">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" alt="[오지 치즈 후라이즈]" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">오지 치즈 후라이즈</h3>
+                        <p class="text-outback-gold font-bold text-lg mb-3">10,900원</p>
+                        <p class="text-gray-400 text-sm leading-relaxed">고소한 베이컨 비트와 체다 치즈, 잭 치즈를 가득 얹어 오븐에 녹여낸 감자튀김. 아웃백의 시그니처 에피타이저입니다.</p>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-500">
+                            <span>맥주 안주 추천</span>
+                            <span>랜치 드레싱 제공</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 베이비 백 립 -->
+                <div class="menu-card bg-outback-dark/40 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-outback-red/20" data-category="steak">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="[베이비 백 립]" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">베이비 백 립 (400g)</h3>
+                        <p class="text-outback-gold font-bold text-lg mb-3">40,900원</p>
+                        <p class="text-gray-400 text-sm leading-relaxed">달콤하고 부드러운 오리지널 바비큐 소스를 정성스럽게 발라 구워내어 부드러운 고기 결이 그대로 느껴지는 명품 백립입니다.</p>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-500">
+                            <span>사이드 선택 가능</span>
+                            <span>가족 인기 메뉴</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 부시맨 브레드 -->
+                <div class="menu-card bg-outback-dark/40 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-outback-red/20" data-category="pasta">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="[부시맨 브레드]" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <span class="absolute top-4 left-4 bg-outback-gold text-outback-dark text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Free Offer</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">부시맨 브레드</h3>
+                        <p class="text-outback-gold font-bold text-lg mb-3">기본 제공 (무한 리필)</p>
+                        <p class="text-gray-400 text-sm leading-relaxed">아웃백의 고유한 상징인 호밀빵. 달콤한 허니 버터와 최고의 궁합을 자랑하며 식사 전 따끈한 상태로 제공됩니다.</p>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-500">
+                            <span>초코/블루치즈 소스 가능</span>
+                            <span>식사 후 포장 가능</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 멤버십 & 할인 혜택 섹션 (Benefits) -->
+    <section id="benefits" class="py-24 bg-outback-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-outback-red font-bold text-sm tracking-widest uppercase block mb-3">Exclusive Offers</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-outback-dark tracking-tight">아웃백 스마트하게 이용하기</h2>
+                <div class="w-16 h-1 bg-outback-red mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-600 mt-4 text-sm sm:text-base">
+                    부메랑 멤버십부터 카드 할인 혜택까지, 아웃백을 훨씬 알차고 가성비 좋게 만나는 방법들입니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 아웃백 부메랑 멤버십 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-outback-gray/50 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-outback-red/10 text-outback-red rounded-xl flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">부메랑 멤버십 혜택</h3>
+                        <ul class="space-y-3 text-sm text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-outback-red mt-1 mr-2"></i>
+                                <span>신규 가입 시 <strong>1만원 웰컴 쿠폰</strong> 즉시 지급</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-outback-red mt-1 mr-2"></i>
+                                <span>결제 금액의 <strong>10% 할인</strong> 또는 <strong>3% 적립</strong></span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-outback-red mt-1 mr-2"></i>
+                                <span>생일 기념 1만원 할인 쿠폰 매년 제공</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-outback-gray">
+                        <button onclick="openModal('boomerang')" class="w-full bg-outback-dark text-white hover:bg-outback-red py-3 rounded-lg text-sm font-bold transition-colors">자세히 보기</button>
+                    </div>
+                </div>
+
+                <!-- 통신사 할인 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-outback-gray/50 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-outback-gold/10 text-outback-gold rounded-xl flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">통신사 제휴 할인</h3>
+                        <ul class="space-y-3 text-sm text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-outback-gold mt-1 mr-2"></i>
+                                <span><strong>T 멤버십</strong> VIP/Gold 등급 15% 할인, Silver 5% 할인</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-outback-gold mt-1 mr-2"></i>
+                                <span><strong>KT 멤버십</strong> VIP 등급 15% 할인, 일반 등급 5% 할인</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-outback-gold mt-1 mr-2"></i>
+                                <span>포인트 차감 결제 및 제휴 서비스 연동 제공</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-outback-gray">
+                        <button onclick="openModal('telecom')" class="w-full bg-outback-dark text-white hover:bg-outback-red py-3 rounded-lg text-sm font-bold transition-colors">자세히 보기</button>
+                    </div>
+                </div>
+
+                <!-- 제휴 신용카드 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-outback-gray/50 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-outback-red/10 text-outback-red rounded-xl flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">신용카드 할인/적립</h3>
+                        <ul class="space-y-3 text-sm text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-outback-red mt-1 mr-2"></i>
+                                <span>삼성/신한/KB국민 등 최대 <strong>20~30% 현장 할인</strong></span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-outback-red mt-1 mr-2"></i>
+                                <span>현대카드 M포인트 <strong>최대 20% 차감 사용</strong> (목요일 50%)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-outback-red mt-1 mr-2"></i>
+                                <span>보유 포인트 및 제휴 조건에 따른 혜택 중복 활용</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-outback-gray">
+                        <button onclick="openModal('creditcard')" class="w-full bg-outback-dark text-white hover:bg-outback-red py-3 rounded-lg text-sm font-bold transition-colors">자세히 보기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 빠른 매장 안내 & 실시간 예약 (Reservation) -->
+    <section id="reservation" class="py-24 bg-outback-dark text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <!-- 왼쪽: 예약 폼 -->
+                <div class="bg-white/5 backdrop-blur-md p-8 sm:p-10 rounded-3xl border border-white/10 shadow-2xl">
+                    <span class="text-outback-gold font-bold text-xs uppercase tracking-widest block mb-2">Dining Table</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-6">빠르고 편리한 테이블 예약</h2>
+                    
+                    <form id="res-form" onsubmit="handleReservation(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-gray-400 font-bold uppercase mb-2">예약자 성함</label>
+                                <input type="text" required placeholder="홍길동" class="w-full bg-white/5 border border-white/15 focus:border-outback-gold rounded-lg px-4 py-3 text-white text-sm focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 font-bold uppercase mb-2">연락처</label>
+                                <input type="tel" required placeholder="010-0000-0000" class="w-full bg-white/5 border border-white/15 focus:border-outback-gold rounded-lg px-4 py-3 text-white text-sm focus:outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs text-gray-400 font-bold uppercase mb-2">예약 날짜</label>
+                                <input type="date" required class="w-full bg-white/5 border border-white/15 focus:border-outback-gold rounded-lg px-4 py-3 text-white text-sm focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 font-bold uppercase mb-2">예약 시간</label>
+                                <select required class="w-full bg-white/5 border border-white/15 focus:border-outback-gold rounded-lg px-4 py-3 text-white text-sm focus:outline-none transition-colors appearance-none">
+                                    <option value="" class="bg-outback-dark">시간 선택</option>
+                                    <option value="11:30" class="bg-outback-dark">오전 11:30</option>
+                                    <option value="13:00" class="bg-outback-dark">오후 01:00</option>
+                                    <option value="17:30" class="bg-outback-dark">오후 05:30</option>
+                                    <option value="19:00" class="bg-outback-dark">오후 07:00</option>
+                                    <option value="20:30" class="bg-outback-dark">오후 08:30</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 font-bold uppercase mb-2">인원 수</label>
+                                <select required class="w-full bg-white/5 border border-white/15 focus:border-outback-gold rounded-lg px-4 py-3 text-white text-sm focus:outline-none transition-colors">
+                                    <option value="2" class="bg-outback-dark">2명</option>
+                                    <option value="3" class="bg-outback-dark">3명</option>
+                                    <option value="4" class="bg-outback-dark">4명</option>
+                                    <option value="5+" class="bg-outback-dark">5인 이상(단체)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 font-bold uppercase mb-2">방문 지점 선택</label>
+                            <select required id="branch-select" class="w-full bg-white/5 border border-white/15 focus:border-outback-gold rounded-lg px-4 py-3 text-white text-sm focus:outline-none transition-colors">
+                                <option value="강남점" class="bg-outback-dark">아웃백 강남점 (역삼동)</option>
+                                <option value="명동점" class="bg-outback-dark">아웃백 명동점 (을지로)</option>
+                                <option value="여의도점" class="bg-outback-dark">아웃백 여의도점 (여의도IFC)</option>
+                                <option value="부산센텀점" class="bg-outback-dark">아웃백 부산 센텀시티점</option>
+                                <option value="광주상무점" class="bg-outback-dark">아웃백 광주 상무점</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 font-bold uppercase mb-2">요청사항 (선택)</label>
+                            <textarea placeholder="아기의자가 필요하거나 특정 알레르기가 있으시면 미리 적어주세요." class="w-full bg-white/5 border border-white/15 focus:border-outback-gold rounded-lg px-4 py-3 text-white text-sm focus:outline-none transition-colors h-24 resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-outback-red hover:bg-outback-darkred text-white py-4 rounded-xl text-base font-bold transition-all duration-300 transform hover:translate-y-[-2px] shadow-lg shadow-outback-red/30">
+                            실시간 예약 신청하기
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 오른쪽: 매장 안내 정보 및 찾아오시는 길 -->
+                <div class="flex flex-col justify-between">
+                    <div>
+                        <span class="text-outback-gold font-bold text-xs uppercase tracking-widest block mb-2">Find a Store</span>
+                        <h2 class="text-3xl font-extrabold mb-6">전국 주요 매장 정보</h2>
+                        <p class="text-gray-400 text-sm sm:text-base mb-8">
+                            완벽한 인테리어와 숙련된 셰프가 지키고 있는 프리미엄 공간. 집에서 가장 가까운 아웃백 매장을 예약해보세요.
+                        </p>
+
+                        <!-- 매장 리스트 -->
+                        <div class="space-y-4">
+                            <div class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-outback-gold/50 transition-colors flex justify-between items-center cursor-pointer" onclick="selectBranch('강남점')">
+                                <div>
+                                    <h4 class="font-bold text-lg">아웃백 강남점</h4>
+                                    <p class="text-xs text-gray-400 mt-1"><i class="fa-solid fa-location-dot text-outback-gold mr-1"></i> 서울 강남구 테헤란로 123 (강남역 12번출구)</p>
+                                    <p class="text-xs text-gray-400"><i class="fa-solid fa-phone text-outback-gold mr-1"></i> 02-123-4567</p>
+                                </div>
+                                <span class="text-xs text-outback-gold border border-outback-gold/40 px-3 py-1 rounded-full">주차가능</span>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-outback-gold/50 transition-colors flex justify-between items-center cursor-pointer" onclick="selectBranch('여의도점')">
+                                <div>
+                                    <h4 class="font-bold text-lg">아웃백 여의도점</h4>
+                                    <p class="text-xs text-gray-400 mt-1"><i class="fa-solid fa-location-dot text-outback-gold mr-1"></i> 서울 영등포구 국제금융로 10 IFC몰 지하 3층</p>
+                                    <p class="text-xs text-gray-400"><i class="fa-solid fa-phone text-outback-gold mr-1"></i> 02-987-6543</p>
+                                </div>
+                                <span class="text-xs text-outback-gold border border-outback-gold/40 px-3 py-1 rounded-full">발렛서비스</span>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-outback-gold/50 transition-colors flex justify-between items-center cursor-pointer" onclick="selectBranch('명동점')">
+                                <div>
+                                    <h4 class="font-bold text-lg">아웃백 명동점</h4>
+                                    <p class="text-xs text-gray-400 mt-1"><i class="fa-solid fa-location-dot text-outback-gold mr-1"></i> 서울 중구 명동길 45 (을지로입구역 도보 3분)</p>
+                                    <p class="text-xs text-gray-400"><i class="fa-solid fa-phone text-outback-gold mr-1"></i> 02-555-8888</p>
+                                </div>
+                                <span class="text-xs text-outback-gold border border-outback-gold/40 px-3 py-1 rounded-full">주차유료</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 영업시간 안내 -->
+                    <div class="mt-8 p-6 bg-outback-red/10 rounded-2xl border border-outback-red/25">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <i class="fa-solid fa-clock text-outback-gold text-lg"></i>
+                            <span class="font-bold">영업시간 및 유의사항</span>
+                        </div>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            매일 11:30 ~ 22:00 (라스트오더 21:00) <br>
+                            런치 세트 타임은 11:30 ~ 15:00까지 주문 가능합니다. 당일 온라인 예약은 최소 3시간 전까지만 가능하며, 단체 단독 룸은 유선 전화를 통해 예약해 주시기 바랍니다.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-outback-dark text-gray-400 pt-16 pb-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="md:col-span-1">
+                    <span class="font-serif text-3xl font-extrabold tracking-wider text-outback-red block mb-4">OUTBACK</span>
+                    <p class="text-xs text-gray-500 leading-relaxed">
+                        아웃백 스테이크하우스 코리아 <br>
+                        (주)인프라다이닝 대표이사 <br>
+                        사업자등록번호: 123-45-67890 <br>
+                        서울시 강남구 테헤란로 123
+                    </p>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold text-sm uppercase tracking-wider mb-4">CS CENTER</h5>
+                    <p class="text-2xl font-black text-outback-gold mb-2">1577-0500</p>
+                    <p class="text-xs text-gray-500">
+                        오전 10시 - 오후 6시 <br>
+                        (토요일, 일요일, 공휴일 휴무)
+                    </p>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold text-sm uppercase tracking-wider mb-4">SUPPORT</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#" class="hover:text-white transition-colors">고객 피드백 & 문의하기</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">개인정보처리방침</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">이용약관 및 준수 사항</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">공지사항 및 이벤트 안내</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold text-sm uppercase tracking-wider mb-4">OFFICIAL SNS</h5>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="#" class="w-10 h-10 bg-white/5 hover:bg-outback-red hover:text-white rounded-full flex items-center justify-center transition-colors text-gray-400" aria-label="페이스북">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/5 hover:bg-outback-red hover:text-white rounded-full flex items-center justify-center transition-colors text-gray-400" aria-label="인스타그램">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/5 hover:bg-outback-red hover:text-white rounded-full flex items-center justify-center transition-colors text-gray-400" aria-label="유튜브">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                    <p class="text-[10px] text-gray-600">© 2026 OUTBACK STEAKHOUSE. All Rights Reserved.</p>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-white/5 text-center text-xs text-gray-600">
+                <p>본 페이지는 포트폴리오 및 소개용으로 특별히 제작되었으며 아웃백 스테이크하우스 코리아와 공식 관련은 없습니다.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 예약 완료 안내 모달 -->
+    <div id="reservation-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 hidden">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full relative shadow-2xl border border-outback-gold/20 transform transition-all">
+            <button onclick="closeReservationModal()" class="absolute top-5 right-5 text-gray-400 hover:text-black">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-outback-dark mb-2">예약 신청 완료!</h3>
+                <p class="text-gray-500 text-sm mb-6">
+                    입력하신 번호로 예약 확정 안내 알림톡이 곧 전송됩니다. 아웃백과 함께하는 특별한 하루를 즐겨보세요!
+                </p>
+                <div id="reservation-summary" class="bg-outback-cream p-4 rounded-xl text-left text-sm text-gray-700 space-y-2 mb-6">
+                    <!-- 자바스크립트로 요약 데이터 주입 예정 -->
+                </div>
+                <button onclick="closeReservationModal()" class="w-full bg-outback-red hover:bg-outback-darkred text-white py-3 rounded-lg font-bold transition-colors">
+                    확인
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 혜택 모달 -->
+    <div id="benefit-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 hidden">
+        <div class="bg-white rounded-3xl p-8 max-w-lg w-full relative shadow-2xl border border-outback-gold/20">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-gray-400 hover:text-black">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div id="benefit-modal-content">
+                <!-- 콘텐츠 삽입 영역 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 자바스크립트 로직 -->
+    <script>
+        // 모바일 메뉴 토글
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function toggleMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // 메뉴 필터 기능
+        function filterMenu(category) {
+            const cards = document.querySelectorAll('.menu-card');
+            const buttons = document.querySelectorAll('.menu-tab-btn');
+
+            // 탭 버튼 스타일 업데이트
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-outback-red', 'text-white');
+                btn.classList.add('bg-white/10', 'text-gray-300');
+            });
+
+            event.currentTarget.classList.add('bg-outback-red', 'text-white');
+            event.currentTarget.classList.remove('bg-white/10', 'text-gray-300');
+
+            // 카드 필터링 애니메이션 효과 적용
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }, 300);
+            });
+        }
+
+        // 지점 리스트 클릭 시 셀렉트 박스 자동 포커싱 및 선택
+        function selectBranch(branchName) {
+            const selectElement = document.getElementById('branch-select');
+            selectElement.value = branchName;
+            
+            // 예약 폼 쪽으로 부드러운 스크롤 이동
+            document.getElementById('reservation').scrollIntoView({ behavior: 'smooth' });
+            
+            // 시각적 효과 부여를 위해 폼 하이라이팅
+            const formContainer = document.getElementById('res-form').parentElement;
+            formContainer.classList.add('ring-2', 'ring-outback-gold');
+            setTimeout(() => {
+                formContainer.classList.remove('ring-2', 'ring-outback-gold');
+            }, 1500);
+        }
+
+        // 테이블 실시간 예약 핸들러 (커스텀 알림 모달 출력)
+        function handleReservation(event) {
+            event.preventDefault();
+            const form = event.target;
+            const name = form.elements[0].value;
+            const phone = form.elements[1].value;
+            const date = form.elements[2].value;
+            const time = form.elements[3].value;
+            const guests = form.elements[4].value;
+            const branch = form.elements[5].value;
+
+            // 요약 데이터 주입
+            const summaryDiv = document.getElementById('reservation-summary');
+            summaryDiv.innerHTML = `
+                <div class="flex justify-between border-b border-outback-gray/50 pb-1">
+                    <span class="font-bold text-gray-500">예약 지점</span>
+                    <span class="font-bold text-outback-dark">${branch}</span>
+                </div>
+                <div class="flex justify-between border-b border-outback-gray/50 pb-1 pt-1">
+                    <span class="font-bold text-gray-500">예약 일시</span>
+                    <span class="font-bold text-outback-dark">${date} / ${time}</span>
+                </div>
+                <div class="flex justify-between border-b border-outback-gray/50 pb-1 pt-1">
+                    <span class="font-bold text-gray-500">예약 인원</span>
+                    <span class="font-bold text-outback-dark">${guests === '5+' ? '5인 이상' : guests + '명'}</span>
+                </div>
+                <div class="flex justify-between pt-1">
+                    <span class="font-bold text-gray-500">예약자 성함</span>
+                    <span class="font-bold text-outback-dark">${name} 님 (${phone})</span>
+                </div>
+            `;
+
+            // 모달 노출
+            document.getElementById('reservation-modal').classList.remove('hidden');
+            form.reset();
+        }
+
+        function closeReservationModal() {
+            document.getElementById('reservation-modal').classList.add('hidden');
+        }
+
+        // 혜택 상세 안내 모달 오픈
+        function openModal(type) {
+            const modal = document.getElementById('benefit-modal');
+            const content = document.getElementById('benefit-modal-content');
+
+            let htmlContent = '';
+            if (type === 'boomerang') {
+                htmlContent = `
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-outback-red/10 text-outback-red rounded-full flex items-center justify-center text-3xl mx-auto mb-3">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <h4 class="text-2xl font-black text-outback-dark">부메랑 멤버십 가이드</h4>
+                        <p class="text-xs text-gray-400 mt-1">부메랑 멤버만을 위한 가장 특별한 가치</p>
+                    </div>
+                    <div class="space-y-4 text-sm text-gray-600">
+                        <div class="p-4 bg-outback-cream rounded-xl">
+                            <p class="font-bold text-outback-red text-base mb-1">1. 부메랑 회원 한정 웰컴 쿠폰</p>
+                            <p>첫 회원 가입 시 아웃백 1만원 즉시 할인권을 제공합니다. (사용 기한 60일, 단독 사용 가능)</p>
+                        </div>
+                        <div class="p-4 bg-outback-cream rounded-xl">
+                            <p class="font-bold text-outback-red text-base mb-1">2. 상시 10% 멤버십 혜택</p>
+                            <p>계산 시 바코드 제시만으로 최종 금액의 10%가 직영 전 매장에서 차감 및 즉시 할인됩니다.</p>
+                        </div>
+                        <div class="p-4 bg-outback-cream rounded-xl">
+                            <p class="font-bold text-outback-red text-base mb-1">3. 생일 축하 1만원 기념 쿠폰</p>
+                            <p>생일 당월 기준 1달간 사용할 수 있는 기념 쿠폰이 전송됩니다. (제휴 통신사 중복 적용 가능)</p>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'telecom') {
+                htmlContent = `
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-outback-gold/10 text-outback-gold rounded-full flex items-center justify-center text-3xl mx-auto mb-3">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h4 class="text-2xl font-black text-outback-dark">제휴 통신사 세부 안내</h4>
+                        <p class="text-xs text-gray-400 mt-1">사용하시는 이동통신사 등급별 최대 15% 혜택</p>
+                    </div>
+                    <div class="space-y-4 text-sm text-gray-600">
+                        <div class="p-4 bg-outback-cream rounded-xl">
+                            <p class="font-bold text-outback-dark text-base mb-1">SKT (T Membership)</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>VIP / GOLD 등급: <strong>15% 할인 또는 적립</strong></li>
+                                <li>SILVER 등급: <strong>5% 할인 또는 적립</strong></li>
+                                <li>포인트 한도 차감 없이 무료 혜택 무제한 제공</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 bg-outback-cream rounded-xl">
+                            <p class="font-bold text-outback-dark text-base mb-1">KT (KT Membership)</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>VVIP / VIP 등급: <strong>15% 할인</strong> (포인트 차감)</li>
+                                <li>일반 / GOLD 등급: <strong>5% 할인</strong> (포인트 차감)</li>
+                                <li>일 1회 결제금액 최고 20만원 한도 내</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'creditcard') {
+                htmlContent = `
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-outback-red/10 text-outback-red rounded-full flex items-center justify-center text-3xl mx-auto mb-3">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </div>
+                        <h4 class="text-2xl font-black text-outback-dark">신용카드 / 카드 제휴 할인</h4>
+                        <p class="text-xs text-gray-400 mt-1">포인트 차감 및 보유 청구 할인 가이드</p>
+                    </div>
+                    <div class="space-y-4 text-sm text-gray-600">
+                        <div class="p-4 bg-outback-cream rounded-xl">
+                            <p class="font-bold text-outback-red text-base mb-1">현대카드 M 포인트 상시 적용</p>
+                            <p>상시 20% 차감 결제가 가능하며, <strong>매주 목요일에는 50%의 포인트를 사용</strong>하여 매우 경제적으로 다이닝을 이용하실 수 있습니다.</p>
+                        </div>
+                        <div class="p-4 bg-outback-cream rounded-xl">
+                            <p class="font-bold text-outback-red text-base mb-1">기타 신용카드 현장 청구 혜택</p>
+                            <p>신한 아웃백 카드, 삼성 아웃백 카드, KB국민 노리 체크카드 등 최대 20~30%까지 카드 실적에 따라 결제 후 환급 또는 즉시 청구 할인이 적용됩니다.</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            content.innerHTML = htmlContent;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('benefit-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
